@@ -1,16 +1,89 @@
-# React + Vite
+# PrayPal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PrayPal is a prototype for the final year project **AI-based interactive salah guidance system for muallaf using computer vision**. This build covers the app experience around salah practice. The computer vision part is intentionally not implemented yet.
 
-Currently, two official plugins are available:
+## What works
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Local account registration and login with a salted SHA-256 password hash in `localStorage`
+- Home screen with the current streak, a lime flame, a seven-day strip, the five daily prayers, and quick links
+- Guided practice for Subuh, Zuhur, Asar, Maghrib, and Isyak with rakat tracking and step progress
+- Practice history with real streak statistics and a prayer filter
+- Weather-reactive midnight background with clear, hot, rainy, and night skies
+- Camera notice that asks for camera permission and stops the stream immediately after the check
+- Rule-based chat about salah with a Python backend and an in-browser fallback
+- Qiblah bearing and distance from a selected city or the browser location
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 22 or newer
+- Python 3.10 or newer
+- A modern browser
 
-## Expanding the ESLint configuration
+## Run the frontend
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:5173>.
+
+## Run the Python backend (optional)
+
+```bash
+cd backend
+py -3 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+On macOS or Linux, activate the environment with `source .venv/bin/activate`.
+
+The Vite dev server proxies `/api` to `http://127.0.0.1:8000`. If the backend is not running, the chat falls back to the same rule-based answers in the browser.
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+For a real deployment, serve the contents of `dist/` and route `/api` to the FastAPI service. The preview server uses the same proxy as the dev server.
+
+## Prototype limits
+
+- Accounts and practice history live in this browser. Clearing site data removes them.
+- The password hash keeps plain text out of storage, but this is not production authentication.
+- The chat matches a fixed set of topics. It is not a scholar and must not be used for rulings.
+- Computer vision is not implemented. The camera notice only requests permission, then stops the stream.
+- The qiblah screen uses the great-circle bearing to the Kaaba. It does not read the phone compass or magnetic declination.
+- Weather comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. If the request fails, the sky falls back to local time.
+- The favicon is a temporary five-mark placeholder, not a final logo.
+
+## Design
+
+The visual direction is in [DESIGN.md](./DESIGN.md). Midnight navy `#102C40` is the page and weather canvas. Cloud white `#F7FAFC` is the text. Electric lime `#DBFF00` is reserved for primary actions, active states, key numbers, and the streak flame. Headings use Lora and interface text uses Raleway. Every text pairing was checked against WCAG AA.
+
+## Project structure
+
+```text
+backend/
+  main.py              FastAPI app with the chat endpoint
+  requirements.txt
+src/
+  components/          App shell, icons, modal, camera notice, weather status, streak strip, prayer list
+  context/             Auth and weather providers
+  hooks/               Page titles
+  lib/                 Storage, history and streak maths, prayer steps, qiblah, weather, chat
+  pages/               Auth, home, practice, session, history, ask, qiblah
+  index.css            Palette tokens, weather skies, base styles, components
+DESIGN.md              Design direction and decisions
+```
+
+## Backend API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check |
+| `POST` | `/api/chat` | Accept `{ "message": "..." }` and return `{ "reply": "..." }` |
