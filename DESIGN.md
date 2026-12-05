@@ -90,9 +90,10 @@ MOTION is 2. Motion marks arrival and keeps the scroll responsive, then it stops
 - **Headings.** The page title settles in once on arrival. Section titles rise 16px and fade in as they reach the viewport, in a short stagger when several arrive together. The reveal tells the reader where the next block begins.
 - **Login transition.** After a successful login or account creation, the favicon mark draws its five lime bars on the midnight tile, the wordmark follows, and a short status line names the step. It holds for under a second and hands off to the home screen already animating underneath. It never appears on a refresh or a restored session.
 - **Buttons.** Primary and secondary buttons lift 2px on hover, only on devices with a real pointer. Rows, icon buttons, and text links keep their color-only hover so the rail stays calm.
+- **Streak flame.** The lit flame burns with a low amplitude flicker, its eyes follow the pointer, and press and hold stokes it into a shout. It is the one continuous loop in the app, and only while the streak is lit. At zero it stays still and dim, and press gives only a small sputter.
 - **Scroll.** Lenis smooths wheel scrolling and is synced with ScrollTrigger. Touch devices keep native scrolling, and a route change jumps to the top instantly.
 
-Nothing loops. Everything above stops under `prefers-reduced-motion: reduce`, which shows content immediately, skips the heading and step reveals, replaces the login transition with a short crossfade, and leaves scrolling native. A heading is never hidden by CSS: the browser paints it visible, and the animation script opts in.
+Nothing else loops. Everything above stops under `prefers-reduced-motion: reduce`, which shows content immediately, skips the heading and step reveals, replaces the login transition with a short crossfade, leaves scrolling native, and freezes the flame while keeping its press feedback. A heading is never hidden by CSS: the browser paints it visible, and the animation script opts in.
 
 ## Decisions and reasons
 
@@ -105,6 +106,7 @@ Nothing loops. Everything above stops under `prefers-reduced-motion: reduce`, wh
 - **GSAP with ScrollTrigger for headings.** ScrollTrigger measures the real document instead of guessed viewport math, fires each section title once, and cleans up on route change.
 - **Motion for the login transition.** The five-bar mark is the product's motif, so animating it turns a wait into a branded handoff. The overlay is capped under a second and never fakes a longer load.
 - **Lenis for wheel scrolling only.** Smooth wheel motion suits a calm reading app on desktop. Touch devices keep native scrolling, where smoothing fights the operating system.
+- **A living streak flame.** The flame is the one place the app is allowed to be playful, because the streak is the user's own effort looking back at them. Its eyes follow the pointer and it shouts when stoked, which makes the state marker worth touching. It stays still and dim at zero so the joke never replaces the meaning.
 - **Fire for the streak.** The flame is a real state marker, not decoration. It lights at one day and stays dim at zero.
 - **Lora plus Raleway.** A serif heading gives the learning material a human, editorial tone. Raleway keeps long instructions readable.
 - **A list for the five prayers.** The five prayers are a fixed, ordered set. A row list makes comparison easy and avoids five identical feature cards.

@@ -8,6 +8,7 @@ import { getHistory } from '../lib/storage'
 import { CameraNotice } from '../components/CameraNotice'
 import { Icon } from '../components/Icon'
 import { PrayerList } from '../components/PrayerList'
+import { StreakFlame } from '../components/StreakFlame'
 import { StreakStrip } from '../components/StreakStrip'
 import { WeatherStatus } from '../components/WeatherStatus'
 
@@ -56,12 +57,7 @@ export function HomePage() {
               </p>
               <p className="pp-streak-copy">{streakCopy}</p>
             </div>
-            <span
-              className={`pp-streak-flame ${stats.current > 0 ? 'is-lit' : ''}`}
-              aria-hidden="true"
-            >
-              <Icon name="flame" size={56} />
-            </span>
+            <StreakFlame lit={stats.current > 0} />
           </div>
 
           <StreakStrip week={week} />
