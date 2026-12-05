@@ -1054,13 +1054,52 @@ html[data-weather="night"] body::before {
   display: inline-grid;
   flex: 0 0 auto;
   place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: -0.5rem -0.5rem 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
   color: var(--color-cloud-soft);
-  opacity: 0.35;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.pp-streak-flame:not(.is-lit):hover {
+  opacity: 0.7;
 }
 
 .pp-streak-flame.is-lit {
   color: var(--color-lime);
   opacity: 1;
+}
+
+.pp-flame-press,
+.pp-flame-burn {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pp-flame-press {
+  transform-origin: center;
+}
+
+.pp-flame-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 480px) {
+  .pp-streak-flame {
+    width: 78px;
+    height: 78px;
+    margin: -0.25rem -0.25rem 0 0;
+  }
 }
 
 .pp-week {
