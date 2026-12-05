@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/auth'
+import { useWeather } from '../context/weather'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useTitleReveal } from '../hooks/useTitleReveal'
 import { buildWeek, computeStreak } from '../lib/history'
@@ -14,6 +15,7 @@ import { WeatherStatus } from '../components/WeatherStatus'
 
 export function HomePage() {
   const { user } = useAuth()
+  const { place } = useWeather()
   const [cameraOpen, setCameraOpen] = useState(false)
   usePageTitle('Home · PrayPal')
   useTitleReveal()
@@ -28,8 +30,8 @@ export function HomePage() {
     stats.current === 0
       ? 'No streak yet. Complete one practice session today to start it.'
       : practisedToday
-        ? `You have practised for ${stats.current} ${stats.current === 1 ? 'day' : 'days'} in a row.`
-        : 'Practise today to keep the streak going.'
+        ? `You have practiced for ${stats.current} ${stats.current === 1 ? 'day' : 'days'} in a row.`
+        : 'Practice today to keep the streak going.'
 
   return (
     <>
@@ -40,7 +42,7 @@ export function HomePage() {
         </div>
         <h1 className="pp-page-title">Your practice today</h1>
         <p className="pp-page-lede">
-          Choose a prayer, follow the steps, and keep a record of what you practise.
+          Choose a prayer, follow the steps, and keep a record of what you practice.
         </p>
       </header>
 
@@ -93,7 +95,7 @@ export function HomePage() {
           <h2 id="prayer-list-title" className="pp-section-title">
             Choose a prayer
           </h2>
-          <p className="pp-section-note">All five daily prayers</p>
+          <p className="pp-section-note">Times for {place.name}</p>
         </div>
         <PrayerList records={records} />
       </section>

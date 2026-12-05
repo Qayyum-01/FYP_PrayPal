@@ -4,35 +4,30 @@ export const PRAYERS = [
     name: 'Subuh',
     arabic: 'الفجر',
     rakat: 2,
-    window: 'Dawn, before sunrise',
   },
   {
     id: 'zuhur',
     name: 'Zuhur',
     arabic: 'الظهر',
     rakat: 4,
-    window: 'After midday',
   },
   {
     id: 'asar',
     name: 'Asar',
     arabic: 'العصر',
     rakat: 4,
-    window: 'Late afternoon',
   },
   {
     id: 'maghrib',
     name: 'Maghrib',
     arabic: 'المغرب',
     rakat: 3,
-    window: 'Just after sunset',
   },
   {
     id: 'isyak',
     name: 'Isyak',
     arabic: 'العشاء',
     rakat: 4,
-    window: 'Night',
   },
 ]
 

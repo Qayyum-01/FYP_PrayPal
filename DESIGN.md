@@ -61,7 +61,7 @@ Body text is 16px with a 1.6 line height. Small labels are 13px or larger. No wi
 
 - Desktop uses a sticky left rail for navigation and a wide content column. The rail groups destinations into Practice and Support.
 - Mobile uses a top bar and a five-item bottom bar. Five is the whole product surface, so it fits the navigation limit without hiding a destination in a menu.
-- The home screen is built around one decision: which prayer to practise next. The streak is the dominant surface, the prayers are a list, and the camera notice is deliberately quieter.
+- The home screen is built around one decision: which prayer to practice next. The streak is the dominant surface, the prayers are a list, and the camera notice is deliberately quieter.
 - A small weather line sits beside the home greeting. It names the city, temperature, condition, and offers a refresh action. The background itself carries the mood.
 - The practice session is a stepper with one movement per screen. The session is the product working, so it gets the most space and the clearest controls.
 - History is a record, not a dashboard. One summary panel and a dated list, without invented deltas or filler activity.

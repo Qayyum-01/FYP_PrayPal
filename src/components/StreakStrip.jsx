@@ -16,7 +16,7 @@ export function StreakStrip({ week }) {
           </span>
           <span className="sr-only">
             {`${day.date.toLocaleDateString(undefined, { weekday: 'long' })}${day.isToday ? ', today' : ''}: `}
-            {day.practised ? 'practised' : 'not practised'}
+            {day.practised ? 'practiced' : 'not practiced'}
           </span>
         </li>
       ))}

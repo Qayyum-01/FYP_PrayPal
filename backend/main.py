@@ -64,7 +64,7 @@ TOPICS = [
     ),
     (
         r"(streak|history|record)",
-        "Your streak counts the days with at least one completed practice session. Open History to see each session, your longest streak, and the days you have practised.",
+        "Your streak counts the days with at least one completed practice session. Open History to see each session, your longest streak, and the days you have practiced.",
     ),
 ]
 

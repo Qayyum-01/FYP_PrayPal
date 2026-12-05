@@ -33,7 +33,7 @@ function CameraNoticeDialog({ onClose }) {
     requesting: "Waiting for your browser's permission prompt.",
     granted: 'Camera access works on this browser. The stream was stopped immediately and no video was recorded.',
     denied: "Camera access was not granted. You can change this in your browser's site settings and try again.",
-    missing: 'No camera was found on this device. You can still practise with the written steps.',
+    missing: 'No camera was found on this device. You can still practice with the written steps.',
     unsupported: 'This browser cannot open the camera here. A secure connection (HTTPS or localhost) is required.',
     error: 'The camera could not be opened. Check that no other app is using it, then try again.',
   }
@@ -60,7 +60,7 @@ function CameraNoticeDialog({ onClose }) {
         </p>
         <p className="text-cloud-soft">
           The button below only checks whether your browser can open the camera. You can still
-          practise with the written steps on the Practice page.
+          practice with the written steps on the Practice page.
         </p>
 
         {status !== 'idle' && status !== 'requesting' && (
