@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useAuth } from '../context/auth'
+import { useWeather } from '../context/weather'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useTitleReveal } from '../hooks/useTitleReveal'
 import { computeStreak, formatDuration } from '../lib/history'
@@ -13,6 +14,7 @@ import {
   totalSteps,
 } from '../lib/prayers'
 import { addHistoryRecord, createId, getHistory } from '../lib/storage'
+import { formatPrayerTime, getPrayerTimes } from '../lib/prayerTimes'
 import { CameraNotice } from '../components/CameraNotice'
 import { Icon } from '../components/Icon'
 
@@ -23,7 +25,10 @@ function secondsSince(startedAt) {
 export function PracticeSessionPage() {
   const { prayerId } = useParams()
   const { user } = useAuth()
+  const { place } = useWeather()
   const prayer = getPrayer(prayerId)
+  const todayTimes = getPrayerTimes(new Date(), place)
+  const todayTime = prayer ? formatPrayerTime(todayTimes?.[prayer.id]) : ''
   const [rakat, setRakat] = useState(1)
   const [stepIndex, setStepIndex] = useState(0)
   const [complete, setComplete] = useState(false)
@@ -43,7 +48,7 @@ export function PracticeSessionPage() {
     complete
       ? 'Practice recorded · PrayPal'
       : prayer
-        ? `Practise ${prayer.name} · PrayPal`
+        ? `Practice ${prayer.name} · PrayPal`
         : 'Practice · PrayPal',
   )
   useTitleReveal()
@@ -162,7 +167,7 @@ export function PracticeSessionPage() {
 
           <div className="pp-complete-actions">
             <Link to="/practice" className="pp-btn pp-btn-primary">
-              Practise another prayer
+              Practice another prayer
             </Link>
             <Link to="/history" className="pp-btn pp-btn-secondary">
               See history
@@ -184,9 +189,10 @@ export function PracticeSessionPage() {
 
       <header className="pp-page-head mt-5">
         <p className="pp-small-note">
-          {prayer.rakat} rakat, {prayer.window.toLowerCase()}
+          {prayer.rakat} rakat
+          {todayTime ? ` · ${todayTime}` : ''} · {place.name}
         </p>
-        <h1 className="pp-page-title mt-2">Practise {prayer.name}</h1>
+        <h1 className="pp-page-title mt-2">Practice {prayer.name}</h1>
         <p className="pp-page-lede">
           Move through the steps at your own pace. The camera is not used in this prototype.
         </p>

@@ -202,7 +202,7 @@ export function AuthPage() {
           <p className="pp-page-lede">
             {mode === 'login'
               ? 'Log in to continue your practice record.'
-              : 'Set up a local account to begin practising.'}
+              : 'Set up a local account to begin practicing.'}
           </p>
 
           <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">

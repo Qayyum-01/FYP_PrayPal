@@ -8,7 +8,7 @@ PrayPal is a prototype for the final year project **AI-based interactive salah g
 - Home screen with the current streak, a lime flame, a seven-day strip, the five daily prayers, and quick links
 - Guided practice for Subuh, Zuhur, Asar, Maghrib, and Isyak with rakat tracking and step progress
 - Practice history with real streak statistics and a prayer filter
-- Weather-reactive midnight background with clear, hot, rainy, and night skies
+- Weather-reactive clear sky with a few drifting clouds and a scroll-revealed Madinah umbrella courtyard that opens at sunrise and closes at Maghrib (Madinah time)
 - Camera notice that asks for camera permission and stops the stream immediately after the check
 - Rule-based chat about salah with a Python backend and an in-browser fallback
 - Qiblah bearing and distance from a selected city or the browser location
@@ -59,6 +59,7 @@ For a real deployment, serve the contents of `dist/` and route `/api` to the Fas
 - Computer vision is not implemented. The camera notice only requests permission, then stops the stream.
 - The qiblah screen uses the great-circle bearing to the Kaaba. It does not read the phone compass or magnetic declination.
 - Weather comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. If the request fails, the sky falls back to local time.
+- The Madinah umbrella backdrop uses a CC0 photo from Wikimedia Commons. Its open/closed state follows sunrise and Maghrib in Madinah; add `?umbrellas=open` or `?umbrellas=closed` to the URL to preview either state.
 - The favicon is a temporary five-mark placeholder, not a final logo.
 
 ## Design
