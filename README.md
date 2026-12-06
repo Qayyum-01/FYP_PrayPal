@@ -5,13 +5,14 @@ PrayPal is a prototype for the final year project **AI-based interactive salah g
 ## What works
 
 - Local account registration and login with a salted SHA-256 password hash in `localStorage`
-- Home screen with the current streak, a lime flame, a seven-day strip, the five daily prayers, and quick links
+- Home screen with the current streak, an aqua streak flame, a seven-day strip, five photo prayer cards, and quick links
 - Guided practice for Subuh, Zuhur, Asar, Maghrib, and Isyak with rakat tracking and step progress
 - Practice history with real streak statistics and a prayer filter
-- Weather-reactive clear sky with a few drifting clouds and a scroll-revealed Madinah umbrella courtyard that opens at sunrise and closes at Maghrib (Madinah time)
+- Light ice-blue canvas with a blended top bar, ocean text, and aqua accents
 - Camera notice that asks for camera permission and stops the stream immediately after the check
 - Rule-based chat about salah with a Python backend and an in-browser fallback
 - Qiblah bearing and distance from a selected city or the browser location
+- Cursor trail on desktop: a small spring dot leads a textured aqua and ocean particle wake, with a burst on click, while the native cursor stays in charge
 
 ## Requirements
 
@@ -58,13 +59,13 @@ For a real deployment, serve the contents of `dist/` and route `/api` to the Fas
 - The chat matches a fixed set of topics. It is not a scholar and must not be used for rulings.
 - Computer vision is not implemented. The camera notice only requests permission, then stops the stream.
 - The qiblah screen uses the great-circle bearing to the Kaaba. It does not read the phone compass or magnetic declination.
-- Weather comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. If the request fails, the sky falls back to local time.
-- The Madinah umbrella backdrop uses a CC0 photo from Wikimedia Commons. Its open/closed state follows sunrise and Maghrib in Madinah; add `?umbrellas=open` or `?umbrellas=closed` to the URL to preview either state.
+- Weather comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. If the request fails, the status line says the weather is unavailable. It no longer changes the page canvas.
+- The old Madinah umbrella backdrop and time-aware dark sky remain in the component code but are not mounted in this light build.
 - The favicon is a temporary five-mark placeholder, not a final logo.
 
 ## Design
 
-The visual direction is in [DESIGN.md](./DESIGN.md). Midnight navy `#102C40` is the page and weather canvas. Cloud white `#F7FAFC` is the text. Electric lime `#DBFF00` is reserved for primary actions, active states, key numbers, and the streak flame. Headings use Lora and interface text uses Raleway. Every text pairing was checked against WCAG AA.
+The visual direction is in [DESIGN.md](./DESIGN.md). The palette follows a 60/30/10 split: ice blue `#E6F0FA` for the canvas, ocean `#174A7C` for structure and text, and aqua `#2FD3A0` for the accent. Headings use Lora and interface text uses Raleway. Every text pairing was checked against WCAG AA.
 
 ## Project structure
 
@@ -73,7 +74,7 @@ backend/
   main.py              FastAPI app with the chat endpoint
   requirements.txt
 src/
-  components/          App shell, icons, modal, camera notice, weather status, streak strip, prayer list
+  components/          App shell, icons, modal, camera notice, weather status, streak strip, photo prayer cards
   context/             Auth and weather providers
   hooks/               Page titles
   lib/                 Storage, history and streak maths, prayer steps, qiblah, weather, chat

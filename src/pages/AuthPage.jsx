@@ -175,7 +175,7 @@ export function AuthPage() {
   return (
     <main className="pp-auth">
       <section className="pp-auth-brand" aria-label="About PrayPal">
-        <Wordmark accentClassName="text-lime" className="text-cloud" />
+        <Wordmark accentClassName="text-signal" className="text-ice" />
         <div className="pp-auth-copy">
           <p className="pp-auth-statement font-display">Learn salah with calm, guided practice.</p>
           <p className="pp-auth-support">

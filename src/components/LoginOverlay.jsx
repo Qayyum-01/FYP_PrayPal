@@ -53,7 +53,7 @@ export function LoginOverlay({ label, onDone }) {
               width="5"
               height="22"
               rx="2.5"
-              fill="#DBFF00"
+              fill="#2FD3A0"
               style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
               initial={reduceMotion ? false : { scaleY: 0 }}
               animate={{ scaleY: 1 }}
@@ -73,7 +73,7 @@ export function LoginOverlay({ label, onDone }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduceMotion ? 0 : 0.35, duration: 0.3, ease: 'easeOut' }}
       >
-        Pray<span className="text-lime">Pal</span>
+        Pray<span className="text-signal">Pal</span>
       </motion.p>
 
       <motion.p

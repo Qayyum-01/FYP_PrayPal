@@ -6,7 +6,7 @@ import { getHistory } from '../lib/storage'
 import { useWeather } from '../context/weather'
 import { CameraNotice } from '../components/CameraNotice'
 import { Icon } from '../components/Icon'
-import { PrayerList } from '../components/PrayerList'
+import { PrayerCards } from '../components/PrayerCards'
 
 export function PracticePage() {
   const { user } = useAuth()
@@ -50,7 +50,7 @@ export function PracticePage() {
           </h2>
           <p className="pp-section-note">Times for {place.name}</p>
         </div>
-        <PrayerList records={records} actionLabel="Start practice" />
+        <PrayerCards records={records} />
         <p className="pp-help mt-4">
           The walkthrough covers the main movements. Recitations and small details vary by school
           of law, so follow your teacher.
