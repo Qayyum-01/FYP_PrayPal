@@ -4,7 +4,6 @@ import { AuthProvider } from './context/AuthProvider'
 import { WeatherProvider } from './context/WeatherProvider'
 import { useAuth } from './context/auth'
 import { AppShell } from './components/AppShell'
-import { SkyBackdrop } from './components/SkyBackdrop'
 import { SmoothScroll } from './components/SmoothScroll'
 import { AuthPage } from './pages/AuthPage'
 import { HomePage } from './pages/HomePage'
@@ -25,7 +24,6 @@ export default function App() {
     <BrandTransitionProvider>
       <WeatherProvider>
         <AuthProvider>
-          <SkyBackdrop />
           <BrowserRouter>
             <SmoothScroll />
             <Routes>

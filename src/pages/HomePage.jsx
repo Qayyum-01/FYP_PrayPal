@@ -8,7 +8,7 @@ import { buildWeek, computeStreak } from '../lib/history'
 import { getHistory } from '../lib/storage'
 import { CameraNotice } from '../components/CameraNotice'
 import { Icon } from '../components/Icon'
-import { PrayerList } from '../components/PrayerList'
+import { PrayerCards } from '../components/PrayerCards'
 import { StreakFlame } from '../components/StreakFlame'
 import { StreakStrip } from '../components/StreakStrip'
 import { WeatherStatus } from '../components/WeatherStatus'
@@ -97,7 +97,7 @@ export function HomePage() {
           </h2>
           <p className="pp-section-note">Times for {place.name}</p>
         </div>
-        <PrayerList records={records} />
+        <PrayerCards records={records} />
       </section>
 
       <section className="mt-10" aria-labelledby="tools-title">

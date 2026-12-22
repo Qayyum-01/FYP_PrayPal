@@ -4,11 +4,11 @@ import { prefersReducedMotion } from '../lib/motion'
 import { lockScroll, unlockScroll } from '../lib/smoothScroll'
 
 const BARS = [
-  { x: 12, delay: 0.05 },
-  { x: 22, delay: 0.14 },
-  { x: 32, delay: 0.23 },
-  { x: 42, delay: 0.32 },
-  { x: 52, delay: 0.41 },
+  { x: 12, delay: 0.05, fill: '#D6249F' },
+  { x: 22, delay: 0.14, fill: '#EA580C' },
+  { x: 32, delay: 0.23, fill: '#7B3FE4' },
+  { x: 42, delay: 0.32, fill: '#E03131' },
+  { x: 52, delay: 0.41, fill: '#174A7C' },
 ]
 
 export function LoginOverlay({ label, onDone }) {
@@ -53,7 +53,7 @@ export function LoginOverlay({ label, onDone }) {
               width="5"
               height="22"
               rx="2.5"
-              fill="#DBFF00"
+              fill={bar.fill}
               style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
               initial={reduceMotion ? false : { scaleY: 0 }}
               animate={{ scaleY: 1 }}
@@ -73,7 +73,7 @@ export function LoginOverlay({ label, onDone }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: reduceMotion ? 0 : 0.35, duration: 0.3, ease: 'easeOut' }}
       >
-        Pray<span className="text-lime">Pal</span>
+        Pray<span className="text-brand-magenta">Pal</span>
       </motion.p>
 
       <motion.p

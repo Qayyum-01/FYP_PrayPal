@@ -54,14 +54,14 @@ export function WeatherProvider({ children }) {
     document.documentElement.dataset.weather = mood
 
     const colors = {
-      clear: '#102C40',
-      hot: '#102C40',
-      rain: '#0B2537',
-      night: '#071A29',
+      clear: '#E6F0FA',
+      hot: '#E6F0FA',
+      rain: '#E6F0FA',
+      night: '#E6F0FA',
     }
     document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
       meta.removeAttribute('media')
-      meta.setAttribute('content', colors[mood] ?? '#102C40')
+      meta.setAttribute('content', colors[mood] ?? '#E6F0FA')
     })
   }, [mood])
 

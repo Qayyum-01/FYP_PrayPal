@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { getMadinahUmbrellaSchedule } from '../lib/prayerTimes'
 
 const CLOUDS = [
-  { top: '6%', size: 220, opacity: 0.62, duration: 210, delay: -40, start: 8 },
-  { top: '20%', size: 160, opacity: 0.52, duration: 260, delay: -160, start: 44 },
-  { top: '36%', size: 260, opacity: 0.46, duration: 300, delay: -100, start: 70 },
-  { top: '54%', size: 180, opacity: 0.5, duration: 250, delay: -210, start: 24 },
-  { top: '70%', size: 300, opacity: 0.38, duration: 340, delay: -70, start: 58 },
-  { top: '12%', size: 340, opacity: 0.34, duration: 380, delay: -280, start: 32 },
+  { top: '8%', size: 170, opacity: 0.4, duration: 240, delay: -40, start: 10 },
+  { top: '20%', size: 130, opacity: 0.32, duration: 280, delay: -150, start: 46 },
+  { top: '38%', size: 210, opacity: 0.28, duration: 320, delay: -100, start: 68 },
+  { top: '56%', size: 150, opacity: 0.3, duration: 260, delay: -200, start: 22 },
+  { top: '72%', size: 230, opacity: 0.22, duration: 340, delay: -70, start: 60 },
+  { top: '13%', size: 250, opacity: 0.2, duration: 380, delay: -260, start: 34 },
 ]
 
 const CLOUD_PATH =
@@ -144,6 +144,10 @@ export function SkyBackdrop() {
       ref={skyRef}
       aria-hidden="true"
     >
+      <div className="pp-sky-glow" />
+      <div className="pp-sky-stars" />
+      <div className="pp-sky-orb" />
+      <div className="pp-sky-rain" />
       <div className="pp-sky-clouds">
         {CLOUDS.map((cloud, index) => (
           <svg
