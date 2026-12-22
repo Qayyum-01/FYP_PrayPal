@@ -52,7 +52,7 @@ Body text is 16px with a 1.6 line height. Small labels are 13px or larger. No wi
 ## Layout
 
 - Desktop uses a single sticky top bar that blends with the ice canvas. Destinations sit on the left, the PrayPal wordmark and five-mark icon are centered, and logout sits on the right. The left rail is gone, so the content column gets the full width.
-- Mobile uses the same top bar with the centered wordmark and right logout, plus a five-item ocean bottom bar for destinations.
+- Mobile uses the same top bar with the centered wordmark and right logout, plus a floating frosted pill bottom bar for the five destinations. The active destination sits in a soft mint pill with deep ocean icon and label; inactive destinations stay flat on the frosted bar.
 - The home screen is built around one decision: which prayer to practice next. The streak is the dominant surface, the prayers are five photo cards, and the camera notice is deliberately quieter.
 - The prayer cards use the five supplied photos: before dawn, midday, afternoon, sunset, and night. At rest a card shows only its sky label and prayer name. Hover or keyboard focus reveals the Arabic name, rakat count, exact time for the selected place, last practice, and a Let's Practice button.
 - On touch and narrow screens the details cannot live behind hover, so the card becomes a photo above a solid ocean info panel. The same information stays visible, and no action depends on a pointer.
@@ -91,7 +91,7 @@ The flame is the only continuous loop. Everything above stops under `prefers-red
 
 - **A light ice-blue canvas.** The new 60/30/10 split puts ice blue first. A light canvas also lets the supplied photographs carry the sky instead of competing with a second sky behind them.
 - **A single light top bar instead of a rail.** The product has five flat destinations, so a simple sticky top bar carries them without a permanent side column eating the width the photo cards need. The bar takes the content surface so it reads as part of the page instead of a separate dark band, and the five-mark icon keeps the brand centered. The mobile bottom bar keeps the same five destinations within thumb reach.
-- **Ocean as the structure.** The bottom bar, text, and photo scrim use one deep blue, while the authentication panel and login transition use the favicon's black tile. Together they give the light interface a stable frame and keep the five photos from floating.
+- **A floating pill bottom bar on mobile.** The five destinations sit in a translucent light capsule above the page, with the current one in a mint pill. The frosted surface and its shadow are the one floating exception on mobile because the bar overlaps scrolling photos and needs separation from them. Text and photo scrims stay deep blue, while the authentication panel and login transition use the favicon's black tile.
 - **Aqua as a fill, not as text.** Aqua has 1.66:1 against ice, so it can never be small text on the canvas. It appears as a button fill with deep ocean text, as a mark on ocean, or as the needle on the dark compass face. That keeps the accent at roughly 10 percent and accessible.
 - **The five supplied photos instead of generated scenes.** They are specific, real, and give each prayer a distinct moment. A gradient scrim is the only treatment, so the photographs remain recognizable.
 - **A solid ocean panel on touch.** Hover is not a touch interaction. The split panel keeps every time and action visible at 390px without putting light text on a bright cloud.
