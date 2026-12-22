@@ -4,7 +4,11 @@ import { useAuth } from '../context/auth'
 import { useBrandTransition } from '../context/brandTransition'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { Icon } from '../components/Icon'
+import { LiquidCursor } from '../components/LiquidCursor'
 import { Wordmark } from '../components/Wordmark'
+import authSujud from '../assets/auth-sujud.png'
+
+const FORM_MARKS = ['#D6249F', '#EA580C', '#7B3FE4', '#E03131', '#8FC1F0']
 
 const FIELDS = {
   login: ['email', 'password'],
@@ -175,28 +179,69 @@ export function AuthPage() {
   return (
     <main className="pp-auth">
       <section className="pp-auth-brand" aria-label="About PrayPal">
-        <Wordmark accentClassName="text-brand-magenta" className="text-ice" />
-        <div className="pp-auth-copy">
-          <p className="pp-auth-statement font-display">Learn salah with calm, guided practice.</p>
-          <p className="pp-auth-support">
-            PrayPal is a prototype for muallaf learning the five daily prayers. It walks through the
-            movements, keeps a record of your practice, and helps you find the qiblah.
-          </p>
-        </div>
-        <div className="pp-auth-foot">
-          <div className="pp-five-mark" aria-hidden="true">
-            {Array.from({ length: 5 }, (_, index) => (
-              <span key={index} />
-            ))}
+        <img
+          className="pp-auth-photo"
+          src={authSujud}
+          alt="A person in sujud on a wooden platform against an orange sunset."
+          width="612"
+          height="408"
+          fetchPriority="high"
+          decoding="async"
+        />
+        <div
+          className="pp-auth-photo-blur"
+          aria-hidden="true"
+          style={{ backgroundImage: `url(${authSujud})` }}
+        />
+        <div className="pp-auth-scrim" aria-hidden="true" />
+        <div className="pp-auth-wash" aria-hidden="true" />
+
+        <div className="pp-auth-content">
+          <Wordmark accentClassName="text-[#ff8bde]" className="pp-auth-wordmark text-white" />
+
+          <div className="pp-auth-copy">
+            <p className="pp-auth-statement">
+              <span>Every Rakat,</span>
+              <span>Every Quiet</span>
+              <span>Moment</span>
+            </p>
+            <p className="pp-auth-support">
+              PrayPal walks with you as you learn the five daily prayers, one guided step at a
+              time. Practice each movement, keep a record of your progress, and find the qiblah
+              wherever you are.
+            </p>
           </div>
-          <p className="pp-five-caption">Subuh, Zuhur, Asar, Maghrib, Isyak</p>
+
+          <div className="pp-auth-foot">
+            <div className="pp-five-mark" aria-hidden="true">
+              {Array.from({ length: 5 }, (_, index) => (
+                <span key={index} />
+              ))}
+            </div>
+            <p className="pp-five-caption">Subuh, Zuhur, Asar, Maghrib, Isyak</p>
+          </div>
         </div>
       </section>
 
-      <section className="pp-auth-form">
+      <section className="pp-auth-form" aria-labelledby="auth-title">
         <div className="pp-auth-form-inner">
-          <p className="pp-small-note">Prototype account</p>
-          <h1 className="pp-page-title mt-2">
+          <div className="pp-auth-form-kicker">
+            <svg className="pp-auth-form-mark" viewBox="0 0 34 16" aria-hidden="true">
+              {FORM_MARKS.map((fill, index) => (
+                <rect
+                  key={fill}
+                  x={index * 6.5}
+                  y="1"
+                  width="4"
+                  height="14"
+                  rx="2"
+                  fill={fill}
+                />
+              ))}
+            </svg>
+            <p className="pp-small-note">Prototype account</p>
+          </div>
+          <h1 id="auth-title" className="pp-page-title mt-3">
             {mode === 'login' ? 'Welcome back' : 'Create your account'}
           </h1>
           <p className="pp-page-lede">
@@ -338,6 +383,8 @@ export function AuthPage() {
           </p>
         </div>
       </section>
+
+      <LiquidCursor />
     </main>
   )
 }
