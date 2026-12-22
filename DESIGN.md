@@ -11,12 +11,12 @@ The product is a learning companion, not a social feed. The interface should fee
 The palette follows a 60/30/10 split.
 
 - **Ice blue `#E6F0FA`** is 60 percent of the screen. It carries the page canvas and the quiet gradient behind it.
-- **Ocean `#174A7C`** is 30 percent. It carries body text, the mobile bottom bar, the authentication brand panel, the login transition, and the deep scrim on the prayer photos.
+- **Ocean `#174A7C`** is 30 percent. It carries body text, the mobile bottom bar, and the deep scrim on the prayer photos.
 - **Aqua `#2FD3A0`** is 10 percent. It marks primary actions, the active destination, the current time, the streak flame, the qiblah needle, the progress fill, and the icon tiles. It is a fill or a mark on ocean, never small text on ice.
 
-The identity motif is **five marks**, one for each daily prayer. It appears in the authentication panel, the login transition, and the favicon. The streak adds an **aqua flame**, which is a real state marker: it lights when the current streak is above zero and stays dim at zero.
+The identity motif is **five marks**, one for each daily prayer. In the brand mark they read left to right as magenta `#D6249F`, orange `#EA580C`, purple `#7B3FE4`, red `#E03131`, and navy `#174A7C` on a black tile with ice text. The mark appears in the favicon, the top bar, the authentication panel, and the login transition, with the wordmark accent in magenta. The streak adds an **aqua flame**, which is a real state marker: it lights when the current streak is above zero and stays dim at zero.
 
-There is no logo asset beyond the text wordmark. The favicon uses the five-mark motif as a temporary placeholder until a real mark exists.
+The favicon pairs the five colored marks with the lowercase Outfit wordmark in ice. The top bar uses the same tile and bars without the wordmark so the visible wordmark is not repeated.
 
 ## Palette
 
@@ -76,23 +76,22 @@ Weather still comes from Open-Meteo for the last city selected on the Qiblah pag
 
 ## Motion
 
-MOTION is 2. Motion marks arrival, keeps the scroll responsive, gives the photo cards a reveal, and lets the pointer leave a quiet trail, then it stops. Six moments carry it:
+MOTION is 2. Motion marks arrival, keeps the scroll responsive, and gives the photo cards a reveal, then it stops. Five moments carry it:
 
 - **Headings.** The page title settles in once on arrival. Section titles rise 16px and fade in as they reach the viewport, in a short stagger when several arrive together.
-- **Login transition.** After a successful login or account creation, the favicon mark draws its five aqua bars on the ocean tile, the wordmark follows, and a short status line names the step. It holds for under a second and hands off to the home screen already animating underneath. It never appears on a refresh or a restored session.
+- **Login transition.** After a successful login or account creation, the favicon mark draws its five colored bars on the black tile, the wordmark follows, and a short status line names the step. It holds for under a second and hands off to the home screen already animating underneath. It never appears on a refresh or a restored session.
 - **Buttons.** Primary and secondary buttons lift 2px on hover, only on devices with a real pointer.
 - **Prayer cards.** The photo scales slightly and the details rise in on hover or keyboard focus. On touch the details are already visible.
-- **Cursor trail.** A small spring dot leads a short trail of aqua and ocean particles, dots and tiny streaks, so the pointer leaves a soft textured wake. A click releases a small burst. The dot grows over links and buttons, the native cursor stays in charge, and the whole effect is hidden on touch.
 - **Streak flame.** The lit flame burns with a low amplitude flicker, its eyes follow the pointer, and press and hold stokes it into a shout. At zero it stays still and dim, and press gives only a small sputter.
 - **Scroll.** Lenis smooths wheel scrolling and is synced with ScrollTrigger. Touch devices keep native scrolling, and a route change jumps to the top instantly.
 
-The flame is the only continuous loop. Everything above stops under `prefers-reduced-motion: reduce`, which shows content immediately, skips the heading and step reveals, replaces the login transition with a short crossfade, leaves scrolling native, removes the card and photo transitions, removes the cursor trail, and freezes the flame while keeping its press feedback. A heading is never hidden by CSS: the browser paints it visible, and the animation script opts in.
+The flame is the only continuous loop. Everything above stops under `prefers-reduced-motion: reduce`, which shows content immediately, skips the heading and step reveals, replaces the login transition with a short crossfade, leaves scrolling native, removes the card and photo transitions, and freezes the flame while keeping its press feedback. A heading is never hidden by CSS: the browser paints it visible, and the animation script opts in.
 
 ## Decisions and reasons
 
 - **A light ice-blue canvas.** The new 60/30/10 split puts ice blue first. A light canvas also lets the supplied photographs carry the sky instead of competing with a second sky behind them.
 - **A single light top bar instead of a rail.** The product has five flat destinations, so a simple sticky top bar carries them without a permanent side column eating the width the photo cards need. The bar takes the content surface so it reads as part of the page instead of a separate dark band, and the five-mark icon keeps the brand centered. The mobile bottom bar keeps the same five destinations within thumb reach.
-- **Ocean as the structure.** The top bar, bottom bar, text, brand panel, and photo scrim use one deep blue. It gives the light interface a stable frame and keeps the five photos from floating.
+- **Ocean as the structure.** The bottom bar, text, and photo scrim use one deep blue, while the authentication panel and login transition use the favicon's black tile. Together they give the light interface a stable frame and keep the five photos from floating.
 - **Aqua as a fill, not as text.** Aqua has 1.66:1 against ice, so it can never be small text on the canvas. It appears as a button fill with deep ocean text, as a mark on ocean, or as the needle on the dark compass face. That keeps the accent at roughly 10 percent and accessible.
 - **The five supplied photos instead of generated scenes.** They are specific, real, and give each prayer a distinct moment. A gradient scrim is the only treatment, so the photographs remain recognizable.
 - **A solid ocean panel on touch.** Hover is not a touch interaction. The split panel keeps every time and action visible at 390px without putting light text on a bright cloud.
@@ -104,7 +103,6 @@ The flame is the only continuous loop. Everything above stops under `prefers-red
 - **Motion for the login transition.** The five-bar mark is the product's motif, so animating it turns a wait into a branded handoff. The overlay is capped under a second and never fakes a longer load.
 - **Lenis for wheel scrolling only.** Smooth wheel motion suits a calm reading app on desktop. Touch devices keep native scrolling, where smoothing fights the operating system.
 - **A living streak flame.** The flame is the one place the app is allowed to be playful, because the streak is the user's own effort looking back at them. It stays still and dim at zero so the joke never replaces the meaning.
-- **A cursor trail, not a replacement cursor.** The dot and particle wake give the light canvas a sense of texture and expand over controls, but the operating system cursor stays in charge. Hiding the real cursor would break text selection, inputs, and muscle memory.
 - **Lora plus Raleway.** A serif heading gives the learning material a human, editorial tone. Raleway keeps long instructions readable.
 - **A five-mark motif.** It encodes the product's real structure and gives the auth panel, login transition, and favicon a shared identity.
 - **A camera notice instead of a camera feature.** The computer vision work is not built. The notice asks for camera access only to test the browser permission, then stops the stream immediately. The copy says so.

@@ -39,8 +39,8 @@ export function AppShell() {
           </nav>
 
           <Link to="/" className="pp-wordmark-link" aria-label="PrayPal home">
-            <img className="pp-brand-icon" src="/favicon.svg" alt="" width="28" height="28" />
-            <Wordmark className="text-ocean-deep" accentClassName="text-ocean" />
+            <img className="pp-brand-icon" src="/brand-mark.svg" alt="" width="28" height="28" />
+            <Wordmark className="text-black" accentClassName="text-brand-magenta" />
           </Link>
 
           <div className="pp-topbar-user">

@@ -12,7 +12,6 @@ PrayPal is a prototype for the final year project **AI-based interactive salah g
 - Camera notice that asks for camera permission and stops the stream immediately after the check
 - Rule-based chat about salah with a Python backend and an in-browser fallback
 - Qiblah bearing and distance from a selected city or the browser location
-- Cursor trail on desktop: a small spring dot leads a textured aqua and ocean particle wake, with a burst on click, while the native cursor stays in charge
 
 ## Requirements
 
@@ -61,7 +60,7 @@ For a real deployment, serve the contents of `dist/` and route `/api` to the Fas
 - The qiblah screen uses the great-circle bearing to the Kaaba. It does not read the phone compass or magnetic declination.
 - Weather comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. If the request fails, the status line says the weather is unavailable. It no longer changes the page canvas.
 - The old Madinah umbrella backdrop and time-aware dark sky remain in the component code but are not mounted in this light build.
-- The favicon is a temporary five-mark placeholder, not a final logo.
+- The favicon uses five colored bars on a black tile with the wordmark below. The same mark is used in the top bar, auth panel, and login transition.
 
 ## Design
 
