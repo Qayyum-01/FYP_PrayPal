@@ -63,7 +63,7 @@ export function AppShell() {
         <nav className="pp-bottom-nav" aria-label="Main">
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={bottomClass}>
-              <Icon name={item.icon} size={21} />
+              <Icon name={item.icon} size={22} />
               <span>{item.label}</span>
             </NavLink>
           ))}
