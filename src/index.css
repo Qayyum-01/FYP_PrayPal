@@ -895,46 +895,260 @@ html[data-weather="rain"] .pp-madinah-open {
 
 /* Authentication */
 
+.pp-liquid-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pp-liquid-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  filter: url(#pp-liquid-goo);
+  mix-blend-mode: screen;
+  transition: opacity 160ms ease;
+}
+
+.pp-liquid-blob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  translate: -50% -50%;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.pp-liquid-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.pp-liquid-fill-main {
+  background: conic-gradient(
+    from 0deg,
+    #d6249f 0deg,
+    #ea580c 72deg,
+    #7b3fe4 144deg,
+    #e03131 216deg,
+    #5b9be6 288deg,
+    #d6249f 360deg
+  );
+  animation: pp-liquid-turn 7s linear infinite;
+}
+
+.pp-liquid-fill-0 {
+  background: linear-gradient(135deg, #d6249f, #ea580c);
+}
+
+.pp-liquid-fill-1 {
+  background: linear-gradient(135deg, #ea580c, #7b3fe4);
+}
+
+.pp-liquid-fill-2 {
+  background: linear-gradient(135deg, #7b3fe4, #e03131);
+}
+
+.pp-liquid-fill-3 {
+  background: linear-gradient(135deg, #e03131, #5b9be6);
+}
+
+@keyframes pp-liquid-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .pp-liquid-layer,
+  .pp-liquid-filter {
+    display: none;
+  }
+
+  .pp-liquid-fill-main {
+    animation: none;
+  }
+}
+
 .pp-auth {
+  --auth-ink: #0a0a0f;
+  --auth-surface: #262c34;
+  --auth-text: #f5f7fb;
+  --auth-muted: #aab6c2;
+  --auth-line: #708294;
+  --auth-accent: #a3e635;
+  --auth-accent-hover: #b6ee55;
+  --auth-accent-ink: #17210a;
+  --auth-danger: #ff9aa8;
+  --color-focus: #a3e635;
   display: grid;
   min-height: 100dvh;
-  background: transparent;
+  background: var(--auth-ink);
 }
 
 .pp-auth-brand {
+  position: relative;
+  isolation: isolate;
   display: flex;
+  overflow: hidden;
+  min-height: 32rem;
+  min-height: clamp(30rem, 62svh, 34rem);
+  background: #140e0a;
+  color: #ffffff;
+}
+
+.pp-auth-photo,
+.pp-auth-photo-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pp-auth-photo {
+  z-index: -3;
+  object-fit: cover;
+  object-position: 38% 50%;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.86) 68%,
+    rgba(0, 0, 0, 0.36) 82%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.86) 68%,
+    rgba(0, 0, 0, 0.36) 82%,
+    transparent 96%
+  );
+}
+
+.pp-auth-photo-blur {
+  z-index: -3;
+  background-position: 38% 50%;
+  background-size: cover;
+  filter: blur(26px) saturate(1.12);
+  opacity: 0.8;
+  transform: scale(1.14);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.5) 66%,
+    #000 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.5) 66%,
+    #000 82%,
+    transparent 100%
+  );
+}
+
+.pp-auth-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 9, 7, 0.56) 0%,
+    rgba(12, 9, 7, 0.4) 24%,
+    rgba(12, 9, 7, 0.44) 52%,
+    rgba(12, 9, 7, 0.26) 74%,
+    transparent 92%
+  );
+}
+
+.pp-auth-wash {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 15, 0) 0%,
+    rgba(10, 10, 15, 0) 58%,
+    rgba(10, 10, 15, 0.08) 68%,
+    rgba(10, 10, 15, 0.36) 79%,
+    rgba(10, 10, 15, 0.78) 89%,
+    var(--auth-ink) 97%,
+    var(--auth-ink) 100%
+  );
+}
+
+.pp-auth-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 2.5rem;
-  border-right: 1px solid #000000;
-  padding: 1.75rem 1.5rem;
-  background: #000000;
-  color: var(--color-ice);
+  width: 100%;
+  padding: 1.5rem 1.35rem 2.25rem;
+}
+
+.pp-auth-wordmark {
+  align-self: flex-start;
+  font-size: 1.5rem;
 }
 
 .pp-auth-copy {
-  margin-top: 2.5rem;
+  width: 100%;
   max-width: 34rem;
+  margin: auto;
+  padding: 1.5rem 0 1rem;
+  text-align: center;
 }
 
 .pp-auth-statement {
-  margin: 0 0 1rem;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(2.3rem, 11.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.28);
+}
+
+.pp-auth-statement span {
+  display: block;
+  white-space: nowrap;
 }
 
 .pp-auth-support {
-  margin: 0;
-  max-width: 32rem;
-  color: var(--color-on-ocean-soft);
-  font-size: 1rem;
+  margin: 1rem auto 0;
+  max-width: 33rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.62;
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
 }
 
 .pp-auth-foot {
-  border-top: 1px solid rgba(230, 240, 250, 0.2);
-  padding-top: 1rem;
+  display: none;
+  align-self: flex-start;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  padding-top: 0.9rem;
+}
+
+.pp-auth-brand .pp-five-mark span:nth-child(5) {
+  background: #8fc1f0;
 }
 
 .pp-five-mark {
@@ -972,26 +1186,145 @@ html[data-weather="rain"] .pp-madinah-open {
 
 .pp-five-caption {
   margin: 0.5rem 0 0;
-  color: var(--color-on-ocean-soft);
-  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .pp-auth-form {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.25rem;
-  background: transparent;
+  padding: 2.25rem 1.35rem 2.75rem;
+  background: var(--auth-ink);
+  color: var(--auth-text);
+  color-scheme: dark;
 }
 
 .pp-auth-form-inner {
   width: 100%;
-  max-width: 26rem;
+  max-width: 25.5rem;
+}
+
+.pp-auth-form-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pp-auth-form .pp-small-note {
+  color: var(--auth-muted);
+}
+
+.pp-auth-form-mark {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 14px;
+}
+
+.pp-auth-form .pp-page-title {
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 8vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.pp-auth-form .pp-page-lede {
+  margin-top: 0.65rem;
+  color: var(--auth-muted);
+  font-size: 0.9688rem;
+  line-height: 1.65;
+}
+
+.pp-auth-form .pp-label {
+  color: var(--auth-text);
+}
+
+.pp-auth-form .pp-input {
+  border-color: var(--auth-line);
+  background: var(--auth-surface);
+  color: var(--auth-text);
+  caret-color: var(--auth-accent);
+}
+
+.pp-auth-form .pp-input::placeholder {
+  color: #9daab8;
+}
+
+.pp-auth-form .pp-input:hover {
+  border-color: #8aa0b5;
+}
+
+.pp-auth-form .pp-input:focus {
+  border-color: var(--auth-accent);
+  background: #292f38;
+}
+
+.pp-auth-form .pp-input[aria-invalid="true"] {
+  border-color: var(--auth-danger);
+}
+
+.pp-auth-form .pp-input:-webkit-autofill {
+  -webkit-text-fill-color: var(--auth-text);
+  caret-color: var(--auth-text);
+  box-shadow: 0 0 0 1000px var(--auth-surface) inset;
+}
+
+.pp-auth-form .pp-eye {
+  color: var(--auth-muted);
+}
+
+.pp-auth-form .pp-eye:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+}
+
+.pp-auth-form .pp-help {
+  color: var(--auth-muted);
+}
+
+.pp-auth-form .pp-error {
+  color: var(--auth-danger);
+}
+
+.pp-auth-form .pp-error-summary {
+  border-color: var(--auth-danger);
+  background: var(--auth-surface);
+}
+
+.pp-auth-form .pp-error-summary h2,
+.pp-auth-form .pp-error-summary a {
+  color: #ffb3be;
+}
+
+.pp-auth-form .pp-status {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: var(--auth-surface);
+  color: var(--auth-text);
+}
+
+.pp-auth-form .pp-status-alert {
+  border-color: var(--auth-danger);
+  background: transparent;
+  color: var(--auth-danger);
+}
+
+.pp-auth-form .pp-btn-primary {
+  min-height: 50px;
+  background: var(--auth-accent);
+  color: var(--auth-accent-ink);
+  font-weight: 700;
+}
+
+.pp-auth-form .pp-btn-primary:hover:not(:disabled) {
+  background: var(--auth-accent-hover);
 }
 
 .pp-auth-switch {
   margin: 1.25rem 0 0;
-  color: var(--color-cloud-soft);
+  color: var(--auth-muted);
   font-size: 0.875rem;
   text-align: center;
 }
@@ -1001,7 +1334,7 @@ html[data-weather="rain"] .pp-madinah-open {
   padding: 0.25rem;
   border: 0;
   background: none;
-  color: var(--color-ocean);
+  color: var(--auth-accent);
   font: inherit;
   font-weight: 700;
   text-decoration: underline;
@@ -1009,28 +1342,138 @@ html[data-weather="rain"] .pp-madinah-open {
 }
 
 .pp-auth-switch button:hover {
-  color: var(--color-ocean-deep);
+  color: var(--auth-accent-hover);
 }
 
 .pp-auth-storage {
   margin: 1.5rem 0 0;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 1rem;
-  color: var(--color-cloud-soft);
-  font-size: 0.75rem;
+  color: var(--auth-muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 641px) {
+  .pp-auth-content {
+    padding: 1.75rem 2rem 2.5rem;
+  }
+
+  .pp-auth-copy {
+    padding-block: 2rem 1.5rem;
+  }
 }
 
 @media (min-width: 1024px) {
   .pp-auth {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
   }
 
   .pp-auth-brand {
-    padding: 3rem;
+    min-height: 100dvh;
+  }
+
+  .pp-auth-photo {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.92) 66%,
+      rgba(0, 0, 0, 0.55) 78%,
+      rgba(0, 0, 0, 0.18) 90%,
+      transparent 99%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      #000 0%,
+      #000 56%,
+      rgba(0, 0, 0, 0.92) 66%,
+      rgba(0, 0, 0, 0.55) 78%,
+      rgba(0, 0, 0, 0.18) 90%,
+      transparent 99%
+    );
+  }
+
+  .pp-auth-photo-blur {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 46%,
+      rgba(0, 0, 0, 0.45) 60%,
+      #000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 46%,
+      rgba(0, 0, 0, 0.45) 60%,
+      #000 78%,
+      transparent 100%
+    );
+  }
+
+  .pp-auth-scrim {
+    background:
+      linear-gradient(180deg, rgba(12, 9, 7, 0.38) 0%, transparent 18%),
+      linear-gradient(
+        90deg,
+        rgba(12, 9, 7, 0.64) 0%,
+        rgba(12, 9, 7, 0.54) 28%,
+        rgba(12, 9, 7, 0.46) 48%,
+        rgba(12, 9, 7, 0.32) 62%,
+        rgba(12, 9, 7, 0.14) 72%,
+        transparent 82%
+      );
+  }
+
+  .pp-auth-wash {
+    background: linear-gradient(
+      90deg,
+      rgba(10, 10, 15, 0) 0%,
+      rgba(10, 10, 15, 0) 58%,
+      rgba(10, 10, 15, 0.08) 68%,
+      rgba(10, 10, 15, 0.36) 78%,
+      rgba(10, 10, 15, 0.78) 88%,
+      var(--auth-ink) 96%,
+      var(--auth-ink) 100%
+    );
+  }
+
+  .pp-auth-content {
+    padding: 2.25rem 30% 2.5rem 4rem;
+  }
+
+  .pp-auth-copy {
+    max-width: 36rem;
+    padding: 1.5rem 0;
+  }
+
+  .pp-auth-statement {
+    font-size: clamp(2.75rem, 4.9vw, 5rem);
+  }
+
+  .pp-auth-support {
+    margin-top: 1.15rem;
+    font-size: 0.9688rem;
+  }
+
+  .pp-auth-foot {
+    display: block;
   }
 
   .pp-auth-form {
     padding: 3rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .pp-auth-content {
+    padding-left: 2.75rem;
+  }
+
+  .pp-auth-form {
+    padding-inline: 2.25rem;
   }
 }
 
@@ -2150,27 +2593,6 @@ html[data-weather="rain"] .pp-madinah-open {
 }
 
 @media (max-width: 640px) {
-  .pp-auth-brand {
-    gap: 1.5rem;
-    padding: 1.5rem;
-  }
-
-  .pp-auth-copy {
-    margin-top: 1rem;
-  }
-
-  .pp-auth-support {
-    display: none;
-  }
-
-  .pp-auth-statement {
-    font-size: clamp(1.9rem, 8vw, 2.4rem);
-  }
-
-  .pp-auth-foot {
-    padding-top: 0.75rem;
-  }
-
   .pp-session-step {
     min-height: 0;
     padding: 0.5rem 0 0.75rem;
