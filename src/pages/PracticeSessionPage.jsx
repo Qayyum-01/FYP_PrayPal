@@ -17,6 +17,7 @@ import { addHistoryRecord, createId, getHistory } from '../lib/storage'
 import { formatPrayerTime, getPrayerTimes } from '../lib/prayerTimes'
 import { CameraNotice } from '../components/CameraNotice'
 import { Icon } from '../components/Icon'
+import cameraIcon from '../assets/camera-icon.jpg'
 
 function secondsSince(startedAt) {
   return Math.max(1, Math.round((Date.now() - startedAt) / 1000))
@@ -199,7 +200,7 @@ export function PracticeSessionPage() {
       </header>
 
       <div className="pp-inline-notice mt-6">
-        <Icon name="camera" size={18} />
+        <img className="pp-camera-tile pp-camera-tile-sm" src={cameraIcon} alt="" width="32" height="32" />
         <p>Camera guidance is not built yet. The written steps are the full guide for now.</p>
         <button type="button" className="pp-text-link" onClick={() => setCameraOpen(true)}>
           Camera notice

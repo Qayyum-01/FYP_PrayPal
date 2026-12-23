@@ -5,8 +5,8 @@ import { useTitleReveal } from '../hooks/useTitleReveal'
 import { getHistory } from '../lib/storage'
 import { useWeather } from '../context/weather'
 import { CameraNotice } from '../components/CameraNotice'
-import { Icon } from '../components/Icon'
 import { PrayerCards } from '../components/PrayerCards'
+import cameraIcon from '../assets/camera-icon.jpg'
 
 export function PracticePage() {
   const { user } = useAuth()
@@ -28,9 +28,7 @@ export function PracticePage() {
       </header>
 
       <div className="pp-notice mt-6">
-        <span className="pp-icon-box">
-          <Icon name="camera" size={22} />
-        </span>
+        <img className="pp-camera-tile" src={cameraIcon} alt="" width="44" height="44" />
         <div className="pp-notice-copy">
           <p className="font-semibold">Camera guidance is not built yet.</p>
           <p>
