@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/auth'
 import { Icon } from './Icon'
 import { Wordmark } from './Wordmark'
@@ -21,6 +21,8 @@ function bottomClass({ isActive }) {
 
 export function AppShell() {
   const { logout } = useAuth()
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
     <>
@@ -28,7 +30,7 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <div className="pp-shell">
+      <div className={`pp-shell ${isHome ? 'is-home' : ''}`}>
         <header className="pp-topbar">
           <nav className="pp-topbar-nav" aria-label="Main">
             {NAV_ITEMS.map((item) => (
@@ -40,7 +42,7 @@ export function AppShell() {
 
           <Link to="/" className="pp-wordmark-link" aria-label="PrayPal home">
             <img className="pp-brand-icon" src="/brand-mark.svg" alt="" width="28" height="28" />
-            <Wordmark className="text-black" accentClassName="text-brand-magenta" />
+            <Wordmark className="text-white" accentClassName="text-[#ff8bde]" />
           </Link>
 
           <div className="pp-topbar-user">
@@ -56,7 +58,7 @@ export function AppShell() {
           </div>
         </header>
 
-        <main id="main" className="pp-main">
+        <main id="main" className={`pp-main ${isHome ? 'pp-main-home' : ''}`}>
           <Outlet />
         </main>
 

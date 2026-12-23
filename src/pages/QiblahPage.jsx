@@ -91,7 +91,7 @@ export function QiblahPage() {
       <header className="pp-page-head">
         <h1 className="pp-page-title">Qiblah direction</h1>
         <p className="pp-page-lede">
-          The aqua needle shows the qiblah from true north for the location below. Use a physical
+          The lime needle shows the qiblah from true north for the location below. Use a physical
           compass or your phone compass app to align yourself.
         </p>
       </header>

@@ -7,7 +7,9 @@ import { useTitleReveal } from '../hooks/useTitleReveal'
 import { buildWeek, computeStreak } from '../lib/history'
 import { getHistory } from '../lib/storage'
 import { CameraNotice } from '../components/CameraNotice'
+import { HomeHero } from '../components/HomeHero'
 import { Icon } from '../components/Icon'
+import cameraIcon from '../assets/camera-icon.jpg'
 import { PrayerCards } from '../components/PrayerCards'
 import { StreakFlame } from '../components/StreakFlame'
 import { StreakStrip } from '../components/StreakStrip'
@@ -35,16 +37,19 @@ export function HomePage() {
 
   return (
     <>
-      <header className="pp-page-head">
-        <div className="pp-home-topline">
-          <p className="pp-greeting">Assalamu alaikum, {firstName}</p>
-          <WeatherStatus />
-        </div>
-        <h1 className="pp-page-title">Your practice today</h1>
-        <p className="pp-page-lede">
-          Choose a prayer, follow the steps, and keep a record of what you practice.
-        </p>
-      </header>
+      <HomeHero />
+
+      <div className="pp-home-body">
+        <header className="pp-page-head">
+          <div className="pp-home-topline">
+            <p className="pp-greeting">Assalamu alaikum, {firstName}</p>
+            <WeatherStatus />
+          </div>
+          <h1 className="pp-page-title">Your practice today</h1>
+          <p className="pp-page-lede">
+            Choose a prayer, follow the steps, and keep a record of what you practice.
+          </p>
+        </header>
 
       <div className="mt-8 grid gap-5 xl:grid-cols-[1.4fr_0.9fr]">
         <section className="pp-streak-card" aria-labelledby="streak-title">
@@ -75,9 +80,7 @@ export function HomePage() {
         </section>
 
         <section className="pp-card pp-camera-card" aria-labelledby="camera-title">
-          <span className="pp-icon-box">
-            <Icon name="camera" size={22} />
-          </span>
+          <img className="pp-camera-tile" src={cameraIcon} alt="" width="44" height="44" />
           <h2 id="camera-title" className="pp-card-title">
             Camera guidance
           </h2>
@@ -126,7 +129,8 @@ export function HomePage() {
         </div>
       </section>
 
-      <CameraNotice open={cameraOpen} onClose={() => setCameraOpen(false)} />
+        <CameraNotice open={cameraOpen} onClose={() => setCameraOpen(false)} />
+      </div>
     </>
   )
 }

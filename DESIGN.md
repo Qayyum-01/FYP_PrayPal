@@ -2,17 +2,17 @@
 
 ## Design read
 
-Reading this as: a calm, mobile-first salah practice app for muallaf, on a light ice-blue canvas with ocean structure and one aqua signal. Dial: ENERGY 1 / RHYTHM 2 / MOTION 2.
+Reading this as: a calm, mobile-first salah practice app for muallaf, on a near-black canvas with dark surface steps and one lime signal. Dial: ENERGY 1 / RHYTHM 2 / MOTION 2.
 
-The product is a learning companion, not a social feed. The interface should feel quiet enough to use before Fajr and clear enough to follow while standing on a prayer mat, now in daylight rather than midnight.
+The product is a learning companion, not a social feed. The interface should feel quiet enough to use before Fajr and clear enough to follow while standing on a prayer mat. The signed-in app shares the login page's near-black `#0A0A0F` canvas so the experience stays one continuous dark room.
 
 ## Identity
 
 The palette follows a 60/30/10 split.
 
-- **Ice blue `#E6F0FA`** is 60 percent of the screen. It carries the page canvas and the quiet gradient behind it.
-- **Ocean `#174A7C`** is 30 percent. It carries body text, the mobile bottom bar, and the deep scrim on the prayer photos.
-- **Aqua `#2FD3A0`** is 10 percent. It marks primary actions, the active destination, the current time, the streak flame, the qiblah needle, the progress fill, and the icon tiles. It is a fill or a mark on ocean, never small text on ice.
+- **Ink `#0A0A0F`** is 60 percent. It carries the page canvas, top bar, login form panel, and login transition.
+- **Dark surfaces `#151A21` and `#262C34`** are 30 percent. They carry cards, inputs, nested surfaces, and hover steps.
+- **Lime `#A3E635`** is 10 percent. It marks primary actions, active destinations, focus rings, key data, the qiblah needle, the progress fill, and practiced days. Lime fills take dark ink `#17210A` text.
 
 The identity motif is **five marks**, one for each daily prayer. In the brand mark they read left to right as magenta `#D6249F`, orange `#EA580C`, purple `#7B3FE4`, red `#E03131`, and navy `#174A7C` on a black tile with ice text. The mark appears in the favicon, the top bar, the authentication panel, and the login transition, with the wordmark accent in magenta. The streak adds an **aqua flame**, which is a real state marker: it lights when the current streak is above zero and stays dim at zero.
 
@@ -22,25 +22,23 @@ The favicon pairs the five colored marks with the lowercase Outfit wordmark in i
 
 | Token | Value | Role |
 | --- | --- | --- |
-| Ice | `#E6F0FA` | Page canvas |
-| Surface | `#F3F9FE` | Cards and panels |
-| Surface 2 | `#DCEAF7` | Nested surfaces and hover |
-| Ocean | `#174A7C` | Body text, mobile bottom bar, brand panel |
-| Ocean soft | `#355F87` | Secondary text on ice |
-| Ocean deep | `#0F3357` | Deep fills, photo scrim, text on aqua |
-| Aqua | `#2FD3A0` | Primary action, active state, key data, flame |
-| On aqua | `#0F3357` | Text on an aqua fill |
-| On ocean | `#E6F0FA` | Text on the ocean mobile bar and brand panel |
-| On ocean soft | `#B9D6EE` | Secondary text on ocean |
-| Line | `#C9DEED` | Decorative dividers |
-| Line strong | `#5B86A8` | Input and control boundaries |
-| Danger | `#B3273F` | Validation errors |
-| Success | `#0E7A5E` | Completed states |
-| Focus | `#0F3357` | Focus ring on ice |
+| Ink | `#0A0A0F` | Page canvas, top bar, login form panel |
+| Surface | `#151A21` | Cards and panels |
+| Surface 2 | `#262C34` | Inputs, nested surfaces, hover |
+| Text | `#F5F7FB` | Primary text |
+| Muted | `#AAB6C2` | Secondary text |
+| Lime | `#A3E635` | Primary action, active state, key data, focus |
+| On lime | `#17210A` | Text on a lime fill |
+| Lime soft | `#243018` | Active pill and completed icon fill |
+| Line | `#2A323D` | Decorative dividers |
+| Line strong | `#708294` | Input and control boundaries |
+| Danger | `#FF9AA8` | Validation errors |
+| Success | `#86EFAC` | Completed states |
+| Focus | `#A3E635` | Focus ring on ink |
 
-All text pairings were checked with the antislop contrast script. Ocean on ice is 7.89:1. Ice on ocean is 7.89:1. Ocean soft on ice is 5.80:1. On-ocean soft on ocean is 6.03:1 and on ocean deep is 8.53:1. Aqua on ocean is 4.74:1. Deep ocean on aqua is 6.71:1. Danger on surface is 6.04:1. Success on aqua soft is 4.59:1. Control borders are at least 3.36:1 against ice.
+All text pairings were checked with the antislop contrast script. Text on ink is 18.42:1. Text on surface is 16.29:1. Muted on surface is 8.47:1. Ink on lime is 11.07:1. Lime on ink is 13.1:1. Lime on lime soft is 9.22:1. Danger on surface is 8.69:1. Success on lime soft is 9.9:1. Control borders `#708294` are 3.56:1 against surface 2 and 4.99:1 against ink.
 
-The palette is three brand colours plus neutral ice steps and one danger colour. The prayer photos bring their own natural colours, but they are content, and every label over them sits on an ocean scrim.
+The palette is three dark neutral steps, one lime accent, and danger and success colours. The five brand-mark colours sit only in the favicon and brand marks. The prayer photos bring their own natural colours, and every label over them sits on a deep scrim.
 
 ## Typography
 
@@ -51,8 +49,9 @@ Body text is 16px with a 1.6 line height. Small labels are 13px or larger. No wi
 
 ## Layout
 
-- Desktop uses a single sticky top bar that blends with the ice canvas. Destinations sit on the left, the PrayPal wordmark and five-mark icon are centered, and logout sits on the right. The left rail is gone, so the content column gets the full width.
-- Mobile uses the same top bar with the centered wordmark and right logout, plus a floating frosted pill bottom bar for the five destinations. The active destination sits in a soft mint pill with deep ocean icon and label; inactive destinations stay flat on the frosted bar.
+- The homepage opens with a full-viewport hero over the night mosque photo with its crescent moon, sitting under the fixed app top bar. It keeps the inspo headline Motion. Discipline. Result. and a glass Ask us a question card at bottom left that opens `/ask`. The coach block, signature, headline subcopy, phone number, Reserve a court CTA, and Vacation Spot stats are removed. The normal home content follows below the hero when the page scrolls.
+- Desktop uses a single sticky top bar in flat near-black ink. The app destinations keep their names Home, Practice, History, Ask, and Qiblah, styled with the inspo's condensed light links and yellow-lime active colour. The PrayPal wordmark and five-mark icon are centered, and logout sits on the right. The left rail is gone, so the content column gets the full width.
+- Mobile uses the same top bar with the centered wordmark and right logout, plus a floating frosted dark pill bottom bar for the five destinations. The active destination sits in a lime-tinted dark pill with lime icon and label; inactive destinations stay flat on the frosted bar.
 - The login page is a split canvas. On desktop, the sujud photo fills the left panel under a deep scrim that keeps the centered white headline and supporting copy readable. The photo and its blurred copy wash into near-black across the right edge of the panel before the form. On narrow screens the same photo sits above the form and fades into the near-black below. The form panel is `#0A0A0F`, not pure black, with white text and one lime `#A3E635` action.
 - The home screen is built around one decision: which prayer to practice next. The streak is the dominant surface, the prayers are five photo cards, and the camera notice is deliberately quieter.
 - The prayer cards use the five supplied photos: before dawn, midday, afternoon, sunset, and night. At rest a card shows only its sky label and prayer name. Hover or keyboard focus reveals the Arabic name, rakat count, exact time for the selected place, last practice, and a Let's Practice button.
@@ -63,17 +62,19 @@ Body text is 16px with a 1.6 line height. Small labels are 13px or larger. No wi
 
 ## Canvas and prayer imagery
 
-The signed-in canvas is ice blue with a soft ocean haze at the horizon. There is no global dark sky in this build. The five prayer cards carry the sky instead, using the five supplied photographs with an ocean scrim for legibility. The photos stay natural rather than being duotoned.
+The signed-in canvas is flat near-black `#0A0A0F`, the same ink as the login form panel. Cards and panels sit above it at `#151A21`, and inputs and nested surfaces at `#262C34`. The five prayer cards carry their own photographs with deep scrims for legibility and stay natural rather than being duotoned. The login page carries its own sujud photo and uses the same `#0A0A0F` ink on the form side.
 
-The old time-aware sky and Madinah backdrop component remain in the code but are no longer mounted. They can return later as a dedicated scene without changing this palette.
+The night mosque photograph belongs only to the homepage hero, where it fills the first viewport behind a dark gradient scrim and fades into `#0A0A0F`. It is not a background on the other signed-in screens.
+
+The old time-aware sky and Madinah backdrop component remain in the code but are no longer mounted.
 
 Weather still comes from Open-Meteo for the last city selected on the Qiblah page, with Kuala Lumpur as the default. It now drives the status line only. If the request fails, the line says the weather is unavailable. It never shows an invented temperature.
 
 ## Shape and elevation
 
-- Cards use a 16px radius. Buttons, inputs, and icon boxes use 10px. Week marks and suggestion buttons use 8px. The variation marks a hierarchy instead of making every element a pill.
-- Most surfaces use a 1px line, not a shadow. The only shadow is on the modal, because it genuinely floats above the page.
-- No glass, background grid, or decorative dots. Gradients are allowed only where they carry the canvas haze or the photo scrim. Aqua is used as a fill or a mark, not as a page-wide glow.
+- Cards use a 16px radius. Buttons, inputs, and icon boxes use 10px. Week marks and suggestion buttons use 8px. The variation marks a hierarchy instead of making every element a pill. The mobile bottom bar and its active item are the one pill pair.
+- Most surfaces use a 1px line, not a shadow. Shadows sit only on the floating mobile bar and the modal, because they genuinely sit above the page.
+- No background grid or decorative dots. Gradients are limited to photo scrims, the homepage hero wash, and the login photo wash. Glass is limited to the homepage Ask us a question card, the mobile floating bar, and the login liquid cursor. Lime is used as a fill, mark, or focus ring, not as a page-wide glow.
 
 ## Motion
 
@@ -91,10 +92,11 @@ The streak flame and the login liquid cursor are the only continuous loops. Ever
 
 ## Decisions and reasons
 
-- **A light ice-blue canvas.** The new 60/30/10 split puts ice blue first. A light canvas also lets the supplied photographs carry the sky instead of competing with a second sky behind them.
-- **A single light top bar instead of a rail.** The product has five flat destinations, so a simple sticky top bar carries them without a permanent side column eating the width the photo cards need. The bar takes the content surface so it reads as part of the page instead of a separate dark band, and the five-mark icon keeps the brand centered. The mobile bottom bar keeps the same five destinations within thumb reach.
-- **A floating pill bottom bar on mobile.** The five destinations sit in a translucent light capsule above the page, with the current one in a mint pill. The frosted surface and its shadow are the one floating exception on mobile because the bar overlaps scrolling photos and needs separation from them. Text and photo scrims stay deep blue on the signed-in screens, while the authentication page pairs the five-bar mark with a warm sujud photo that fades into a near-black form panel. The login transition keeps the favicon's black tile.
-- **Aqua as a fill, not as text.** Aqua has 1.66:1 against ice, so it can never be small text on the canvas. It appears as a button fill with deep ocean text, as a mark on ocean, or as the needle on the dark compass face. That keeps the accent at roughly 10 percent and accessible.
+- **A near-black canvas shared with login.** The signed-in app uses the same `#0A0A0F` ink as the login form panel. Reusing one dark room keeps the handoff from login to home seamless and lets the prayer photos and lime actions carry the colour.
+- **A homepage hero, not a global backdrop.** The night mosque photo and the inspo headline sit at the top of the homepage, and the normal home layout follows on scroll. Other signed-in screens stay on flat ink so cards and prayer photos never compete with a second photo behind them.
+- **Inspo navigation style with app words.** The homepage hero uses the existing fixed top bar with the app's real destinations, Home, Practice, History, Ask, and Qiblah, borrowing the inspo's condensed light type and yellow-lime active colour. The inspo's literal padel links are not used.
+- **A floating pill bottom bar on mobile.** The five destinations sit in a translucent dark capsule above the page, with the current one in a lime-tinted dark pill. The frosted surface and its shadow are the one floating exception on mobile because the bar overlaps scrolling photos and needs separation from them. The authentication page pairs the five-bar mark with a warm sujud photo that fades into the shared near-black ink, and the login transition keeps the favicon's black tile.
+- **Lime as a fill and focus mark.** Lime is the single accent on the dark surfaces. It appears as primary button fills with dark ink text, active states, focus rings, practiced days, the progress fill, and the qiblah needle. On ink it clears AA as text too, though it stays mostly a fill or mark so the accent stays near 10 percent.
 - **The five supplied photos instead of generated scenes.** They are specific, real, and give each prayer a distinct moment. A gradient scrim is the only treatment, so the photographs remain recognizable.
 - **A solid ocean panel on touch.** Hover is not a touch interaction. The split panel keeps every time and action visible at 390px without putting light text on a bright cloud.
 - **The old dark sky is retired.** It belonged to the midnight build. The component is kept for a future scene rather than deleted.
